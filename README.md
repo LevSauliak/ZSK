@@ -217,8 +217,8 @@ Reduce entry to a defined size of bundle and average speed.
 
 Network management covers implementing, integration and coordination hardware, software and human resources in order to monitor, test, query, configure, analyze, evaluaate and confrol network resources in order to implement real time requirements, performance, and QoS at acceptable cost.
 
-## ECAPS
-Falut management
+## FCAPS
+Fault management
 Configuration management
 Accounting management
 Performance management
