@@ -1,3 +1,4 @@
+## TEST 1
 # Introduction to networks with QoS
 
 ## Trends
@@ -587,3 +588,346 @@ Reuse of frequency only at a a sufficient distance between base stations
 - In CDMA (code division multiple access, that uses spread spectrum) based systems geographic size of cell service area depndes on the traffic load
 - Additional traffic disruption to other users
 - When the load is too large, users go beyond the cells
+
+## TEST 2
+# Multi access protocols
+
+## Near and far stations
+- Station A and B send, C receives
+  - signal strength decreases proportional to the square of the distance
+  - signal of sender A may be drowned by signal of B
+  - signal C cannot receive A
+
+- if C is used for medium access control, B will block out terminal A completely
+- precise power control of sender is needed
+
+## Access Methods: SDMA/FDMA/TDMA
+SDMA (Space Division Multiple Access):
+  - dividing space into sectors, use of the directional horn antennas
+  - cell structure
+
+FDMA (Frequency Division Multiple Access):
+  - assign a certain frequency to transmission channel
+  - permanent, slowly variable, fast variable
+
+TDMA (Time Division Multiple Access):
+  - channel obtained a certain frequency for a certain amount of time
+
+## DAMA - Demand Assigned Multiple Access
+- Reservation may increase performance to 80%
+  - sender reserves the future time slot
+  - broadcasting in this slot is possible without collision
+  - reservation may cause high latency
+  - typical approach for satellite links
+
+## MACA - Collision Avoidance
+- Multiple Access with Collision Avoidance uses a two-step signaling procedure to address the hidden and exposed terminal problems:
+  - RTS (Request to Send): a sender requests the right to send from a receiver with a short RTS packet before it sends a data packet
+  - CTS (Clear To Send): the receiver grants the right to send as soon as it ready to receive
+
+## Examples for MACA
+- MACA avoids the problem of hidden terminals:
+  - A and C want to send to B
+  - A first sends RTS
+  - C waits after CTS from B
+- MACA avoids the problem visible terminals:
+  - B wants to send to A, C to another terminal
+  - now C does not need to wait because it does not receive CTS FROM A
+
+## CDMA (Code Division Multiple Access):
+  - all terminals transmit on the same frequency probably at the same time and can use the entire bandwidth of the channel.
+  - each sender has a unique, random number, and calculates XOR of this signal with this number
+  - receiver can "tune" to signal if it know the number, tuning is done by the correlation function
+
+Disadvantages:
+  - greater complexity of the customer
+  - all the signals should have the same power in the recipient
+
+Advantages:
+  - all the terminals use the same frequency
+  - the large space codes compared to the frequency
+  - the distortion are not encoded
+  - easy to use encryption and redundant code
+
+## Comparison of SDMA/TDMA/FDMA/CDMA
+| method | sdma | tdma | fdma | cdma |
+|--------|------|------|------|------|
+| idea | division of space into cells, clusters | division of time on disjoing slots | division of the  frequency band on disjoint smaller bandwidth | division using orthogonal codes |
+| terminals | only one terminal can transmit in one cell/cluster | all terminals are active in short time slots in the same frequency | each terminal has its own frequency for the all time | all terminals can transmit in the same place, in the same time and in the same frequency |
+| separation of signals | cell structure, directional antennas | synchronization in time | filtering by the frequency | code and the special receiver |
+| advantages | very simple, increases the number of users per km^2 | known, fully digital, flexible | simple, known, resistant | flexible, uses less frequency, soft handover |
+| disadvantages | not flexible, antennas are usually stationary | needs guard spaces, hard synchronization | not flexible, frequencies a rare resource | need for complex power control of the sender |
+| info | useful only in conjuction with TDMA, FDMA or CDMA |  standard in cable network, used with FDMA/SDMA in many mobile networks | usually combined with TDMA and SDMA | there are still problems, greater complexity, the less you expect integrated with TDMA/FDMA |
+
+# GSM - Global System for Mobile communications
+Uses Space multiplexing.
+Database that support GSM communication: Home Location Register is larger than Visitor Location Register.
+
+## Serivces provide by GSM
+Telecmmunication services:
+- telephony
+- emergenecy numbers
+- SMS: short messages service (to 160 bytes)
+- voice mail
+- fax group 3
+- email
+- MMS - Multimedia Messaging Services
+- RCS - Rich Communication Service (up to 105 MB)
+
+## GSM System Architecture
+GSM is the Public Land Mobile Network (PLMN)
+- many providers can create network standard of GSM in one country
+- components:
+  - MS (Mobile Station): taken by a subscriber, contains:
+    - mobile device (terminal)
+    - smart card called Subscribe Identity Module (SIM)
+    - user can have access to the services covered by a subscriber regardless of the terminal
+  - BS (Base Station): controls the radio connection to Mobile Station
+  - MSC (Mobile and Switching Center): switch connectionn mobile users, also between mobile users and PSTN
+  - LR (Location Register): contains data on location of terminal
+- subsystems:
+  - RSS (Radio SubSystem): covers all aspects of radio
+  - NSS (Network and Switching Subsystem):
+    switching, call forwarding, handoff, location tracking
+  - OSS (Operation and Support Subsystem): network management
+
+## Radio SubSystem
+Radio SubSystems (RSS): inludes the cell netwtork until the switches
+Components:
+  - Base Station Subsystem (BSS):
+    - Base Transceiver Station (BTS): all the radio components, necessary for radio transmission (including antennas, transmitter, receiver)
+    - Base Station Controller (BSC): switching between BTS, BTS control management of radio resources: map radio channels onto terrestrial channels A
+
+BSS = BSC + sum(BTS) + connections
+
+## GSM: cell network
+- uses multiple carrier frequency
+- different frequencies in neighboring cells
+- cell sizes range from 100m to 35 km depending on the density of users, geography, power, transmitter, etc.
+
+## Mobile Station
+- Terminal for the use of GSM services
+- Mobile station is composed of:
+  - MT (Mobile Termination):
+    - provides common functions used by all MS services
+    - is a network termination point in the ISDN access network
+  - TA (Terminal Adapter):
+    - is used by the Terminal Equipment to access the mobile termination
+    - hides radio specific characteristics
+  - TE (Terminal Equipment):
+    - perpheral device of MS, provides services to the user
+    - does not contain GSM specific functions
+  - SIM (Subscriber Identity Module):
+    - personalize a mobile station, stores the user parameter
+    - contains:
+      - Authentication Key Ki
+      - Personal Identification Number (PIN)
+      - Personal Unlocking Key (PUK)
+      - International Mobile Subscriber Identity (IMSI)
+    - Dynamic information stored by MS
+      - contains:
+        - encryption Key
+        - Temporary Mobile Subscriber Identity (TMSI)
+        - Location Area Identity
+
+## Network and Switching Subsystem
+- Network and Switching subsystem is the main component of GSM network:
+  - switching
+  - mobility management
+  - connections with other networks
+  - system control
+- Components:
+  - Mobile Services Switching Center (MSC):
+    controlls all connections via separate network to/from mobile terminal within the domain in MSC domain - several BSC can belong to a MSC
+  - many BSCs can be managed by one MSC
+- Database
+  - important features: scalability, big size, small delays
+- Home Location Register (HLR):
+  Central database with static user data and dynamic data of all subscribers last VLR location (one operator can have many HLR):
+    - data on user: Mobile Subscriber Integrated Services Digital Network (MSISDN), services subscribed (call forwarding, roaming, GPRS), International Mobile Subscriber Roaming Number (MSRN), the current VLR and MSC.
+- Visitor Location Register (VLR):
+  local dynamic database for a subset of HLR data, which contains data for all users who are currently in the domain of MSC attached to VLR
+
+## Mobile Switching Center
+- MSC (Mobile Switching Center) has a central role in GSM:
+  - switching functions
+  - network resource management
+  - internetworking functions by means of Gateway MSC (GMSC)
+  - integration of many databases
+  - specific functions for paging and call forwarding
+  - registration of location and providing information about the position
+  - new services (fax, data transmissions)
+  - supports of SMS (Short Message Service)
+  - generation and forwarding of accounting and billing information
+
+## Operation and Support Subsystem
+- Operation and Support Subsystem (OSS) allws for central management of all GSM subsystems: uses the concept of TMN
+- Components:
+  - Authentication Centre AuC:
+    - generates user specific authentication parameters on VLR request
+    - authentication parameters are used for the authentication of the mobile terminals and for encryptyion of information by GSM radio interface
+  - Equipment Identity Register (EIR)
+    - registers GSM Mobile Terminals and user rights
+    - stolen or damaged terminals cas be locked and sometimes even localized
+  - Operation and Maintenance Center (OMC)
+    - different possiblities to control the radio and network subsystem
+
+## Handover
+- Mobile Station goes out of range of BTS
+- Load balancing
+- Handover inside the cell: the interference in a single frequency can cause that BSC will change the carrier frequency
+
+## Authentication
+- Two functional units:
+  - SIM card in mobile station
+  - Authentication Center (AuC)
+- The subscriber receives a secret key
+- AuC generates a random number and sends it to the terminal
+
+## Comminacation of data for GSM-1
+- In standard the ability to transmit only 9.6 kb/s
+- HSCSD [High-Speed Circuit Switched Data]
+- GPRS [General Packet Radio Service]
+
+# Satellite systems
+The perigee is the closest point to the earth on the orbit, if satellite does not have circular orbit.
+A geostationary satellite is one whose orbit around the Earth ensures a constant position over a selected point of the Earth's equator.
+Geostationary satellite are typically used: for TV broadcast, for radio broadcast.
+In satellite communications a radio channel defined as "downlink" means: from satellite to the earth.
+In satellite communication, databases containing information about mobile stations are called: HLR, VLR.
+In GPS system, for the error-free calculation on the position of a given object, access to a minimum is required: four satellites.
+
+## Orbits
+There are four types of satellite orbits that can be identified depending on the shape and diameter of the orbit:
+  - GEO (GEostationary Orbit): geostationary orbit, 36 000 km above earth surface
+  - LEO (Low Earth Orbit): 500 - 1500 km
+  - MEO (Medium Earth Orbit) or ICO (Intermediate Circular Orbit): 6 000 - 20 000 km
+  - HEO (Highly Elliptical Orbit): elliptical orbits
+
+## GEO Systems
+Advantages:
+  - fixed antenna positions - no adjusting necessary
+  - long lifetime (~15 years)
+  - satellites usually cover a big area (34% of earth area), not possible to use the same frequency
+
+Disadvantages:
+  - high transmit power needed
+  - high latency due to long distance
+  - shading of signals in cities due to high buildings
+  - in northern & southern regions are more problems on receiving due to low elevation above a latitude of 60 degrees
+  - not useful for global coverage for small mobile phones mobile phones and data transmission
+
+## LEO Systems
+Low Earth Orbit (LEO) Systems
+Advantages:
+  - global radio coverage possible
+  - low power transmit (1W)
+  - delay of comparable to earth's conversion with a foreign (5 - 10 ms)
+  - smaller footprints, better frequency reuse
+
+Disadvantages:
+  - handover necessary from one satellite to another
+  - many satellites necessary for global coverage
+  - more complex systems due to moving satellites
+
+## MEO Systems
+Medium Earth Orbit (MEO) Systems
+
+Comparison to LEO
+- slower moving satellites
+- less satellites needed
+- simpler system design
+- for many connections no handover needed
+- higher latency 70 - 80 ms
+
+# Wireless Local Area Networks (WLAN)
+In IEEE 802.11 networks, we have the following types of a network architecture: ad-hoc network, infrastructure network.
+Bluetooth classes classify this technology according to: the ratiated power.
+A Piconet is: in bluetooth - a set of devices connected in ad-hoc network. a network in which you can distinguish devices called "master" and "slave".
+WPA is better than WEP.
+In the 802.11 network the physical layer is realized as: the radio transmission, the infrared transmission.
+
+- 802.11b - Wi-Fi 2 (2.4 - 2.5 GHz up to 11 Mb/s)
+- 802.11a - Wi-Fi 1 (5 - 6 GHz up to 54 Mb/s)
+- 802.11g - Wi-Fi 3 (2.4 GHz up to 54 Mb/s)
+- 802.11n - Wi-Fi 4 (2.4; 5 - 6 GHz bands, up to 300 Mb/s or 600 Mb/s)
+- 802.11ac - Wi-Fi 5 (5-6 GHz band up to 1 Gb/s)
+- 802.11ax - Wi-Fi 6 (2.4 and 5GHz ISM band up to 10 530 Gb/s)
+
+## 802.11 - architecture of infrastructure network
+- Mobile STAtion (STA)
+- Basic Service Set (BSS)
+- Access Point (AP)
+- Portal
+- Distribution System (EES: Extended Service Set)
+- EES has its own ESSID
+- ESSID distinguishes different networks
+- If a node wants to participate in the network, it must know the ESSID for WLAN communication
+- The access points get connected to the network via Portal
+- IEEE 802.11f specifies the inter-Access Point communication protocols
+
+## 802.11 - MAC management
+- Synchronization
+  - try to find a LAN, stay within a LAN
+- Power management
+  - sleep mode without missing a message
+  - periodic sleep, frame buffering, traffic measurements
+- Association/Reassociation
+  - integration into LAN
+  - roaming, i.e. change networks by changing access points
+  - scanning, i.e. active search for a network
+- MIB - Management Information Base
+
+## Bluetooth
+CLasses:
+| class   | power  | range    |
+| ------- | ----    | ---- |
+| class 1 | 100 mW | to 100 m |
+| class 2 | 2.5 mW | to 10 m |
+| class 3 | 1 mW | to 1 m |
+
+- Technology of wireless network IEEE 802.15.1 with low power, short range.
+- Non-directional.
+- Connects small devices.
+- to 40 Mb/s
+- Electromagnetic interference from wireless LAN, corldess telephones, microwaves
+- Protocol AC shall provide:
+  - bugfixing
+  - ARQ (Automatic Repeat Query - error control method)
+
+## Piconet
+- A set of devices connected in ad-hock network
+- A single devices serves as coordinator, other devices are subordinates by the time of the existence of piconet
+- Coordinator shall determine the sequence of frequencies subordinates must sync
+- Each piconet has its own unique sequence of frequencies
+- Participation in piconet = synchronization with a sequence of frequency
+- Each piconet has one coordinator with maximum 7 subordinates at the same time
+
+## Scatternet
+Combination of multiple overlapping networks through a joint coordinating devices or slaves.
+Communication between piconets.
+
+## WEP
+802.11 - Wired Equivalent Privacy
+- cipher: RC4
+- cipher based on XOR operation of data within a string of data encryption keys
+- encryption keys generated from the WEP key and Initialization Vector (IV)
+- manual key distribution
+
+## WPA2
+802.11i (AES-CCMP)
+- cipher: AES
+
+## WPA3
+- encryption:
+  - Personal: 128 bits
+  - Enterprise - 192 bits
+- authentication:
+  - SAE (Simultaneous Authentication of Equals) protocol replaced PSK from WPA2. Dragonfly Handshake
+  - PFS (Perfect Forward Secrecy) method - makes it impossible to decrypt historical network traffic backwards in order to find out the password.
+- confidentiality:
+  - PMF (Protected Management Frames) protects against fraudulent management frames sent to disrupt or hijack a user's session.
+
+## WPA
+- Pre-shared key
+- Extensible Authentication Protocol
